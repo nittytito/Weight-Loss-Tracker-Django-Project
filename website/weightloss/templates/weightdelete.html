@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Delete Weight{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h3>Delete Weight</h3>
+    <p>Are you sure you want to delete weight {{ weight.weight }} kg on {{ weight.date }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn">Yes, Delete</button>
+        <a href="{% url 'weightlist' %}" class="btn" style="background:#555; margin-top:10px;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

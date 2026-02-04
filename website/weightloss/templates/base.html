@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weight Loss Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e7e0e6;
+            text-align: center;
+        }
+        header {
+            background-color: #3c3b3b;
+            color: white;
+            padding: 15px 20px;
+        }
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+            font-weight: bold;
+        }
+        header nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            background-color: rgb(159, 155, 155);
+            padding: 30px;
+            box-shadow: 0 0 10px rgba(33, 33, 33, 0.1);
+            border-radius: 8px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #070707;
+        }
+        form p {
+            margin-bottom: 50px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input{
+            width: 50%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #28a745;
+            color: rgb(232, 219, 219);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+
+        }
+        th, td {
+            border: 1px solid;
+            padding: 8px;
+        }
+        ul.messages {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 15px;
+        }
+        ul.messages li {
+            background-color: #c38484;
+            border-left: 6px solid #82b8b4;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .pagination {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .pagination a {
+            margin: 0 5px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+        .pagination span {
+            margin: 0 5px;
+            font-weight: bold;
+        }
+        .filter-form {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .bottom-links{
+            text-align: left;
+        }
+        
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+                <a href="{% url 'loginpage' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+                <a href="{% url 'weightlist' %}">Dashboard</a>
+                <a href="{% url 'weightadd' %}">Add Weight</a>
+                <a href="{% url 'logoutpage' %}">Logout</a>
+            
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

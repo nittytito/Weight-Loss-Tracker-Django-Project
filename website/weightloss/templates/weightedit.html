@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Edit Weight{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h3>Edit Weight</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn">Update Weight</button>
+    </form>
+    <div class="form-footer">
+        <a href="{% url 'weightlist' %}">Back to List</a> | 
+        <a href="{% url 'logoutpage' %}">Logout</a>
+    </div>
+</div>
+{% endblock %}

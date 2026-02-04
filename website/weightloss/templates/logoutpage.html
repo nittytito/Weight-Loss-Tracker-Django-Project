@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Logout{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h3>Logout</h3>
+    <p>Are you sure you want to logout, {{ user.username }}?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    <div class="form-footer">
+        <a href="{% url 'loginpage' %}">Cancel</a>
+    </div>
+</div>
+{% endblock %}

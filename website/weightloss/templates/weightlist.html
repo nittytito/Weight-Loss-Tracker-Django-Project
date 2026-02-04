@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Weight List{% endblock %}
+
+{% block content %}
+<h3>Weight List</h3>
+
+<form method="get" class="filter-form">
+    <div>
+         Start Date:
+        <input type="date" name="start" value="{{ start }}">
+    </div>
+    <div>
+          End Date:
+        <input type="date" name="end" value="{{ end }}">
+    </div>
+    <br><br>
+    <button type="submit" style="text-align: end;">Filter</button>
+</form>
+
+<table>
+    <tr>
+        <th>Date</th>
+        <th>Weight</th>
+        <th>Actions</th>
+    </tr>
+    {% for w in weight %}
+    <tr>
+        <td>{{ w.date }}</td>
+        <td>{{ w.weight }} kg</td>
+        <td>
+            <a href="{% url 'weightedit' w.pk %}">Edit</a> |
+            <a href="{% url 'weightdelete' w.pk %}">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<div class="pagination">
+    {% if weights.has_previous %}
+        <a href="?page={{ weights.previous_page_number }}">Previous</a>
+    {% endif %}
+    Page {{ weights.number }} of {{ weights.paginator.num_pages }}
+    {% if weights.has_next %}
+        <a href="?page={{ weights.next_page_number }}">Next</a>
+    {% endif %}
+</div>
+{% endblock %}

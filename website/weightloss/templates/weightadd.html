@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Add Weight{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h3>Add Weight</h3>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Weight</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}SIGN UP{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h3>Signup</h3>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <label>Username</label>
+        {{ form.username }}
+
+        <label>Password</label>
+        {{ form.password1 }}
+
+        <label>Confirm Password</label>
+        {{ form.password2 }}
+<br><br>
+        <button type="submit">Sign Up</button>
+    </form>
+
+    <div class="form-footer">
+        Already have an account?
+        <a href="{% url 'loginpage' %}">LOGIN</a>
+    </div>
+</div>
+{% endblock %}
